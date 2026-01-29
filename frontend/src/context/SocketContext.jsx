@@ -50,11 +50,13 @@ export function SocketProvider({ children }) {
     // Initialize socket connection
     useEffect(() => {
         const newSocket = io(SOCKET_URL, {
-            autoConnect: true,
+            transports: ["websocket"],   // 👈 IMPORTANT
+            withCredentials: true,
             reconnection: true,
             reconnectionAttempts: 5,
             reconnectionDelay: 1000,
         });
+
 
         newSocket.on('connect', () => {
             console.log('Connected to server:', newSocket.id);

@@ -2,7 +2,9 @@ import { createContext, useContext, useEffect, useState } from 'react';
 import { io } from 'socket.io-client';
 
 // Server URL
-const SOCKET_URL = 'http://localhost:3001';
+
+const SOCKET_URL = 'https://raja-rani-x4xu.onrender.com';
+
 
 // Create context
 const SocketContext = createContext(null);
